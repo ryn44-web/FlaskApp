@@ -54,3 +54,33 @@ Use localhost (not 127.0.0.1) in both addresses.
 - test_app.py: pytest tests (CSRF, rate limit, two-factor, ownership)
 - attack/csrf.html: the fake attacker page
 - .env.example: names of the secrets (copy to .env)
+
+## How to run
+
+1. Create a virtual environment:
+   ```bash
+   python3 -m venv venv
+   ```
+
+2. Activate the virtual environment:
+   ```bash
+   source venv/bin/activate
+   ```
+
+3. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Copy the environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in SECRET_KEY and FIELD_KEY as described in the Setup section.
+
+5. Start the application:
+   ```bash
+   python3 app.py
+   ```
+
+6. Open http://localhost:5000 in your browser.
