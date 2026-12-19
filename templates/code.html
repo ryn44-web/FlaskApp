@@ -1,0 +1,10 @@
+<!doctype html>
+<title>Two-factor login</title>
+<h1>Two-factor login</h1>
+{% if secret %}<p>Add this key to your authenticator app: <b>{{ secret }}</b></p>{% endif %}
+<p>{{ message }}</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="code" placeholder="6-digit code" required>
+  <button>Check code</button>
+</form>

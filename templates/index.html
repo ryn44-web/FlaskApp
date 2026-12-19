@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="tag">PERSONAL FINANCE MANAGEMENT</span>
+
+    <h1>Take control of your expenses.</h1>
+
+    <p>
+        Track your spending, manage your expenses and
+        keep your personal financial records secure.
+    </p>
+
+    {% if session.get('user_id') %}
+
+        <a class="button" href="{{ url_for('dashboard') }}">
+            Open Dashboard
+        </a>
+
+    {% else %}
+
+        <a class="button" href="{{ url_for('register') }}">
+            Register
+        </a>
+
+        <a class="button secondary" href="{{ url_for('login') }}">
+            Login
+        </a>
+
+    {% endif %}
+</section>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>Track Expenses</h3>
+        <p>Record and organize your daily spending.</p>
+    </div>
+
+    <div class="card">
+        <h3>Monitor Spending</h3>
+        <p>View your expense history and spending summary.</p>
+    </div>
+
+    <div class="card">
+        <h3>Secure Records</h3>
+        <p>Access your own personal financial information.</p>
+    </div>
+
+</div>
+
+{% endblock %}

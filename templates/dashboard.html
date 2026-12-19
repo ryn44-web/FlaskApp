@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Hello, {{ session.username }}</h1>
+        <p>Here is your personal spending overview.</p>
+    </div>
+
+    <a class="button" href="{{ url_for('add_expense') }}">
+        + Add Expense
+    </a>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <p>Total Spending</p>
+        <h2>${{ summary.total | money }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Expenses</p>
+        <h2>{{ summary.count }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Spending Categories</p>
+        <h2>{{ categories | length }}</h2>
+    </div>
+
+</div>
+
+<div class="card section">
+
+    <h2>Spending by Category</h2>
+
+    {% for category in categories %}
+
+        <div class="category-row">
+            <span>{{ category.category }}</span>
+            <strong>${{ category.total | money }}</strong>
+        </div>
+
+    {% else %}
+
+        <p>No expenses recorded yet.</p>
+
+    {% endfor %}
+
+</div>
+
+<a class="button secondary" href="{{ url_for('expenses') }}">
+    View Expense History
+</a>
+
+{% endblock %}
