@@ -87,3 +87,8 @@ def test_login_page(client):
 def test_register_page(client):
     response = client.get("/register")
     assert response.status_code == 200
+
+
+def test_unknown_route_returns_404(client):
+    response = client.get("/does-not-exist")
+    assert response.status_code == 404
