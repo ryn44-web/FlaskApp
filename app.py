@@ -147,6 +147,10 @@ def validate_expense():
 def index():
     return render_template("index.html")
 
+@app.route("/health")
+def health():
+    return "ok"
+
 
 # Route 2: Registration
 
