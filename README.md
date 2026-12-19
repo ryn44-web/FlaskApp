@@ -55,6 +55,15 @@ Use localhost (not 127.0.0.1) in both addresses.
 - attack/csrf.html: the fake attacker page
 - .env.example: names of the secrets (copy to .env)
 
+## Project structure
+
+- `app.py` — Main Flask application and routes.
+- `templates/` — HTML templates for the application pages.
+- `static/` — Static files and styling.
+- `attack/` — Attacker page used for the CSRF demonstration.
+- `test_app.py` — Automated tests for application functionality and security.
+
+
 ## How to run
 
 1. Create a virtual environment:
