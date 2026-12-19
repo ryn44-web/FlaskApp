@@ -78,3 +78,7 @@ def test_ownership(client):
     with client.session_transaction() as session:
         session["user_id"] = 2
     assert client.get("/expenses/edit/1").status_code == 404   # someone else
+
+def test_login_page(client):
+    response = client.get("/login")
+    assert response.status_code == 200
